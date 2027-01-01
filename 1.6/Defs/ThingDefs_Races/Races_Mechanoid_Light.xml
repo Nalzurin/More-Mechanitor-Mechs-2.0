@@ -385,6 +385,7 @@
     <statBases>
       <WorkSpeedGlobal>1</WorkSpeedGlobal>
       <BandwidthCost>2</BandwidthCost>
+      <TrainAnimalChance>0.35</TrainAnimalChance>
     </statBases>
     <race>
       <body>Mech_Rancher</body>
