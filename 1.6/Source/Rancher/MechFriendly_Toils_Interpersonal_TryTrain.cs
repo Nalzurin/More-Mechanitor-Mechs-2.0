@@ -27,12 +27,6 @@ namespace MoreMechanitorMechs
             var skipInteractLabel = il.DefineLabel();
             bool doCount = false;
             int count = 0;
-            //GetStatValue
-            MethodInfo GetStatValue = AccessTools.Method(typeof(StatExtension), "GetStatValue");
-            var continueGetStatValue = il.DefineLabel();
-            var skipGetStatValue = il.DefineLabel();
-            bool assignSkipStat = false;
-            bool called = false;
 
             //Try Bond With
             MethodInfo TryDeverlopBondRelation = AccessTools.Method(typeof(RelationsUtility), "TryDevelopBondRelation");
@@ -69,33 +63,6 @@ namespace MoreMechanitorMechs
                     yield return new CodeInstruction(OpCodes.Br, skipInteractLabel);
                     doCount = true;
                     instruction.labels.Add(continueInteractLabel);
-
-                }
-
-                //Get Stat Value
-                if (assignSkipStat)
-                {
-                    instruction.labels.Add(skipGetStatValue);
-                    assignSkipStat = false;
-                }
-
-                if (instruction.opcode == OpCodes.Call && instruction.Calls(GetStatValue) && !called)
-                {
-                    // if (pawn.RaceProps.IsMechanoid)
-                    yield return new CodeInstruction(OpCodes.Ldloc_0);
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Pawn), "get_RaceProps")); // Load pawn.RaceProps
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(RaceProperties), "get_IsMechanoid")); // Call get_IsMechanoid
-                    Log.Message("Break 2");
-                    yield return new CodeInstruction(OpCodes.Brfalse_S, continueGetStatValue); // If not Mechanoid, jump to the original code
-                    yield return new CodeInstruction(OpCodes.Pop);
-                    yield return new CodeInstruction(OpCodes.Pop);
-                    yield return new CodeInstruction(OpCodes.Pop);
-                    yield return new CodeInstruction(OpCodes.Pop);
-                    yield return new CodeInstruction(OpCodes.Ldc_R4, 0.35f);
-                    yield return new CodeInstruction(OpCodes.Br, skipGetStatValue);
-                    instruction.labels.Add(continueGetStatValue);
-                    assignSkipStat = true;
-                    called = true;
 
                 }
 
